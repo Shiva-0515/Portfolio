@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanchanapelli Shiva Kumar — AI &amp; Web Developer Portfolio</title>
+  <meta name="description" content="An interactive portfolio for Kanchanapelli Shiva Kumar, showcasing a journey in AI-driven web development with projects, skills, and creative animations.">
+  
+  <!-- GSAP Core & ScrollTrigger Plugin -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+
+  <style>
+    /* ------------------- */
+    /* Root & Base Styles  */
+    /* ------------------- */
+    :root {
+      --bg-dark: #0A0A10;
+      --bg-light: #10101A;
+      --accent-primary: #8A42E5;
+      --accent-secondary: #6D28D9;
+      --text-light: #EAEBF0;
+      --text-muted: #A0A0B0;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --glow-color: rgba(138, 66, 229, 0.5);
+      font-family: 'Inter', sans-serif;
+      --transition-fast: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background-color: var(--bg-dark); color: var(--text-light); overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ------------------- */
+    /* General Sectioning  */
+    /* ------------------- */
+    .content-section { padding: 5rem 1.5rem; max-width: 1200px; margin: auto; position: relative; }
+
+    .section-header { text-align: center; margin-bottom: 3rem; opacity: 0; /* GSAP initial state */ }
+    .section-header h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 0.5rem; position: relative; display: inline-block; }
+    .section-header h2::after { content: ''; width: 70%; height: 4px; background: var(--accent-primary); position: absolute; left: 15%; bottom: -10px; border-radius: 4px; }
+    .section-header p { max-width: 700px; margin: 1rem auto 0; color: var(--text-muted); font-size: 1.1rem; }
+    
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .glass-card { background: var(--card-bg); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--card-border); transition: var(--transition-fast); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; transform: translateY(50px); /* GSAP initial state */ }
+    .glass-card:hover { transform: translateY(-8px) !important; border-color: var(--accent-primary); box-shadow: 0 8px 30px var(--glow-color); }
+
+    /* ------------------- */
+    /* Hero Section        */
+    /* ------------------- */
+    .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 100vh; padding: 2rem; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 10% 20%, var(--glow-color) 0%, transparent 25%), radial-gradient(circle at 80% 30%, #2a3a8a 0%, transparent 25%), radial-gradient(circle at 50% 80%, var(--accent-secondary) 0%, transparent 20%); animation: aurora 20s infinite linear; z-index: -1; }
+    @keyframes aurora { 0% { transform: rotate(0deg) scale(1.5); opacity: 0.3; } 50% { transform: rotate(180deg) scale(2); opacity: 0.5; } 100% { transform: rotate(360deg) scale(1.5); opacity: 0.3; } }
+    .hero-content { overflow: hidden; }
+    .hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 700; margin-bottom: 1rem; letter-spacing: -2px; transform: translateY(110%); }
+    .hero p { color: var(--text-muted); max-width: 650px; font-size: clamp(1rem, 2.5vw, 1.2rem); line-height: 1.6; margin-bottom: 2rem; transform: translateY(110%); }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; transform: translateY(110%); }
+    .btn { padding: 0.8rem 1.6rem; border-radius: 12px; font-weight: 600; transition: var(--transition-fast); border: 2px solid transparent; display: inline-block; }
+    .btn.primary { background: var(--accent-primary); color: white; box-shadow: 0 4px 20px var(--glow-color); }
+    .btn.primary:hover { background: var(--accent-secondary); transform: translateY(-3px); }
+    .btn.secondary { background: transparent; border-color: var(--accent-primary); color: var(--accent-primary); }
+    .btn.secondary:hover { background: var(--glow-color); color: var(--text-light); }
+
+    /* ------------------- */
+    /* Skills Section      */
+    /* ------------------- */
+    .skills-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+    .skill-category-card { background: var(--card-bg); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--card-border); opacity: 0; transform: translateY(50px); /* GSAP initial state */ }
+    .skill-category-card h3 { color: var(--accent-primary); margin-bottom: 1rem; font-size: 1.2rem; }
+    .skill-category-card p { color: var(--text-muted); line-height: 1.8; }
+
+    /* ------------------- */
+    /* Projects Section    */
+    /* ------------------- */
+    .projects-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; }
+    .project-card { background: var(--card-bg); border-radius: 16px; border: 1px solid var(--card-border); padding: 2rem; opacity: 0; transform: translateY(50px); /* GSAP initial state */ }
+    .project-card h3 { font-size: 1.75rem; margin-bottom: 0.5rem; color: var(--text-light); }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+    .project-tech span { background-color: rgba(138, 66, 229, 0.15); color: var(--accent-primary); padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+    .project-card ul { padding-left: 1.2rem; margin: 1rem 0; }
+    .project-card ul li { margin-bottom: 0.5rem; color: var(--text-muted); line-height: 1.6; }
+    .project-links { margin-top: 1.5rem; display: flex; gap: 1rem; }
+
+    /* ------------------- */
+    /* Education Section   */
+    /* ------------------- */
+    .education-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .education-card h3 { color: var(--text-light); font-size: 1.25rem; }
+    .education-card .institution { color: var(--accent-primary); font-weight: 600; margin: 0.25rem 0; }
+    .education-card .details { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* ------------------- */
+    /* Certifications Section */
+    /* ------------------- */
+    .cert-card { text-align: center; }
+    .cert-card h3 { font-size: 1.1rem; }
+    .cert-card .issuer { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* ------------------- */
+    /* Contact & Footer    */
+    /* ------------------- */
+    .contact-content { text-align: center; max-width: 700px; margin: auto; opacity: 0; /* GSAP initial state */ }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+    footer { text-align: center; color: var(--text-muted); padding: 3rem 1rem; font-size: 0.9rem; border-top: 1px solid var(--card-border); margin-top: 4rem; }
+  </style>
+</head>
+<body>
+
+  <header class="hero" id="home">
+    <div class="hero-content"><h1>Kanchanapelli Shiva Kumar</h1></div>
+    <div class="hero-content"><p>A passionate Computer Science student building the bridge between AI and the Web. I specialize in creating intelligent, data-driven, and user-focused digital experiences powered by Generative AI and modern web technologies.</p></div>
+    <div class="hero-content">
+      <div class="hero-btns">
+        <a class="btn primary" href="#projects">Explore My Work</a>
+        <a class="btn secondary" href="#contact">Let's Connect</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="skills" class="content-section">
+      <div class="section-header">
+        <h2>Technical Skills</h2>
+        <p>A versatile skill set honed through academic projects and self-driven learning, allowing me to tackle challenges across the full stack.</p>
+      </div>
+      <div class="skills-layout">
+        <div class="skill-category-card"><h3>Languages</h3><p>Python, Java, JavaScript, C++, C, HTML, CSS</p></div>
+        <div class="skill-category-card"><h3>Frameworks &amp; Libraries</h3><p>React.js, Node.js, Express.js, FastAPI, Scikit-learn, Pandas, Numpy</p></div>
+        <div class="skill-category-card"><h3>Databases</h3><p>MongoDB, MySQL</p></div>
+        <div class="skill-category-card"><h3>DevOps, Cloud &amp; Tools</h3><p>Docker, Git, GitHub, AWS (Basic), VS Code, Chrome DevTools</p></div>
+      </div>
+    </section>
+
+    <section id="projects" class="content-section">
+      <div class="section-header">
+        <h2>Featured Projects</h2>
+        <p>Every project tells a story of curiosity, collaboration, and innovation. Here are a few that showcase my capabilities.</p>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>SmartDoc AI - Document Automation Platform</h3>
+          <div class="project-tech"><span>React.js</span><span>FastAPI</span><span>RAG</span><span>Gemini API</span><span>Vercel</span></div>
+          <ul>
+            <li>Built a responsive and intuitive frontend with React.js, deployed on Vercel for high availability.</li>
+            <li>Developed a robust backend using FastAPI, enabling efficient data processing and API endpoints.</li>
+            <li>Implemented AI-powered document analysis, summarization, and Q&amp;A using a RAG pipeline with the Gemini API.</li>
+            <li>Enabled intelligent, context-aware search and querying over user-uploaded PDFs and forms.</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/Siddhu288/SmartDoc-AI" target="_blank" class="btn secondary">GitHub</a>
+            <a href="https://smartdoc-ai-alpha.vercel.app/" target="_blank" class="btn secondary">Live Demo</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <h3>PathGen AI - Personalized Learning Path Generator</h3>
+          <div class="project-tech"><span>React</span><span>MUI</span><span>Tailwind</span><span>FastAPI</span><span>MongoDB</span><span>Gemini AI</span></div>
+           <ul>
+            <li>Developed an AI-powered platform to generate personalized learning roadmaps and assessments based on user goals.</li>
+            <li>Implemented RAG-based feedback loops to dynamically adapt learning paths based on student performance.</li>
+            <li>Designed a "Learn, Practice, Improve" cycle to foster continuous engagement and skill mastery.</li>
+            <li>Built a modern and intuitive UI using React, Material-UI, and Tailwind CSS for a seamless user experience.</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/Shiva-0515" target="_blank" class="btn secondary">GitHub</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <h3>Movie Recommendation System</h3>
+          <div class="project-tech"><span>Python</span><span>Scikit-learn</span><span>Pandas</span><span>Surprise</span></div>
+          <ul>
+            <li>Developed a hybrid recommendation engine using both collaborative and content-based filtering techniques.</li>
+            <li>Implemented model evaluation using Root Mean Square Error (RMSE) to precisely measure prediction accuracy.</li>
+            <li>Leveraged the 'Surprise' library to build, test, and fine-tune collaborative filtering models efficiently.</li>
+            <li>Deployed the core functionality to generate personalized and relevant movie suggestions for users.</li>
+          </ul>
+           <div class="project-links">
+            <a href="#" class="btn secondary">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section id="education" class="content-section">
+        <div class="section-header">
+            <h2>Education</h2>
+            <p>My academic foundation in computer science, which has provided me with strong theoretical knowledge and practical skills.</p>
+        </div>
+        <div class="education-grid">
+            <div class="glass-card education-card">
+                <h3>B.Tech in Computer Science &amp; Engineering</h3>
+                <p class="institution">Keshav Memorial Institute of Technology</p>
+                <p class="details">2023 – Present | CGPA: 8.65 / 10</p>
+            </div>
+            <div class="glass-card education-card">
+                <h3>Diploma in Computer Engineering (CME)</h3>
+                <p class="institution">Govt Polytechnic, Nalgonda</p>
+                <p class="details">2020 – 2023 | Percentage: 90.70%</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="certifications" class="content-section">
+        <div class="section-header">
+            <h2>Certifications</h2>
+            <p>Commitment to continuous learning and staying current with industry standards and emerging technologies.</p>
+        </div>
+        <div class="card-grid">
+            <div class="glass-card cert-card">
+                <h3>AI Vector Search Certified Professional</h3>
+                <p class="issuer">Oracle</p>
+            </div>
+            <div class="glass-card cert-card">
+                <h3>SQL (Advanced) Certification</h3>
+                <p class="issuer">HackerRank</p>
+            </div>
+            <div class="glass-card cert-card">
+                <h3>Project School Program</h3>
+                <p class="issuer">Keshav Memorial Institute of Technology</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="content-section">
+      <div class="section-header">
+        <h2>Let's Build Together</h2>
+        <p>I'm currently seeking new opportunities and collaborations. If you have an idea, a project, or just want to talk tech, don't hesitate to reach out!</p>
+      </div>
+      <div class="contact-content">
+        <p style="font-size: 1.2rem;"><strong>Email:</strong> <a href="mailto:shivakanchanapelli24@gmail.com">shivakanchanapelli24@gmail.com</a></p>
+        <div class="contact-links">
+          <a class="btn secondary" href="http://www.linkedin.com/in/shiva-kanchanapelli-30b944350" target="_blank">LinkedIn</a>
+          <a class="btn secondary" href="https://github.com/Shiva-0515" target="_blank">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Kanchanapelli Shiva Kumar | Designed &amp; Animated with GSAP</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      gsap.registerPlugin(ScrollTrigger);
+      
+      // --- HERO ANIMATION ---
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      heroTl
+        .to('.hero h1', { y: 0, duration: 1, delay: 0.3 })
+        .to('.hero p', { y: 0, duration: 1 }, "-=0.8")
+        .to('.hero-btns', { y: 0, duration: 1 }, "-=0.8");
+
+      // --- GENERAL SCROLL-TRIGGERED ANIMATIONS ---
+      const animateUp = (elem) => {
+        gsap.fromTo(elem, 
+          { opacity: 0, y: 50 }, 
+          { 
+            opacity: 1, y: 0, 
+            duration: 0.8, 
+            ease: 'power2.out',
+            stagger: 0.15,
+            scrollTrigger: {
+              trigger: elem,
+              start: 'top 85%',
+              once: true,
+            }
+          }
+        );
+      };
+
+      animateUp('.section-header');
+      animateUp('.skill-category-card');
+      animateUp('.project-card');
+      animateUp('.glass-card'); // Catches education and cert cards
+      animateUp('.contact-content');
+    });
+  </script>
+
+</body></html>
+
+
