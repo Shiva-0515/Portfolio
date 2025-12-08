@@ -39,6 +39,185 @@
     a { color: inherit; text-decoration: none; }
     ul { list-style: none; }
 
+
+    /* ============ RESPONSIVE FIXES ============ */
+
+/* Medium Screens (Tablets) */
+@media (max-width: 1024px) {
+  .content-section {
+    padding: 4rem 1.25rem;
+  }
+  .projects-grid {
+    gap: 2rem;
+  }
+  .project-card {
+    padding: 1.5rem;
+  }
+}
+
+/* Mobile Screens */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.3rem;
+    letter-spacing: -1px;
+  }
+  .hero p {
+    font-size: 1rem;
+    max-width: 90%;
+  }
+  .hero-btns .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .section-header h2 {
+    font-size: 2rem;
+  }
+  .section-header p {
+    font-size: 1rem;
+    padding: 0 0.5rem;
+  }
+
+  .skills-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card h3 {
+    font-size: 1.4rem;
+  }
+  .project-card ul {
+    padding-left: 1rem;
+  }
+  .project-links {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .project-links .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .education-grid {
+    grid-template-columns: 1fr;
+  }
+  .education-card {
+    text-align: center;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small Mobile Screens */
+@media (max-width: 420px) {
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+  .content-section {
+    padding: 3.5rem 1rem;
+  }
+  .project-card {
+    padding: 1.25rem;
+  }
+  .project-tech span {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.6rem;
+  }
+  .section-header h2 {
+    font-size: 1.75rem;
+  }
+}
+
+/* ------------------- NAVBAR ------------------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(10, 10, 16, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 0px solid var(--card-border);
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  transform: translateY(-100%); /* GSAP initial state */
+}
+
+.nav-logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  letter-spacing: -1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  transition: 0.25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent-primary);
+}
+
+.resume-btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid var(--accent-primary);
+}
+
+.resume-btn:hover {
+  background: var(--accent-primary) !important;
+  color: white !important;
+  border-color: var(--accent-primary) !important;
+}
+
+/* Mobile */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 22px;
+  height: 3px;
+  background: var(--text-light);
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+/* Mobile Menu */
+@media (max-width: 850px) {
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    height: 100vh;
+    width: 250px;
+    padding: 6rem 2rem;
+    background: var(--bg-light);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+    transition: 0.45s;
+  }
+
+  .hamburger { display: flex; }
+}
+
+
     /* ------------------- */
     /* General Sectioning  */
     /* ------------------- */
@@ -56,6 +235,10 @@
     /* ------------------- */
     /* Hero Section        */
     /* ------------------- */
+    .hero {
+  padding-top: 5rem;
+}
+
     .hero { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 100vh; padding: 2rem; position: relative; overflow: hidden; }
     .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 10% 20%, var(--glow-color) 0%, transparent 25%), radial-gradient(circle at 80% 30%, #2a3a8a 0%, transparent 25%), radial-gradient(circle at 50% 80%, var(--accent-secondary) 0%, transparent 20%); animation: aurora 20s infinite linear; z-index: -1; }
     @keyframes aurora { 0% { transform: rotate(0deg) scale(1.5); opacity: 0.3; } 50% { transform: rotate(180deg) scale(2); opacity: 0.5; } 100% { transform: rotate(360deg) scale(1.5); opacity: 0.3; } }
@@ -80,7 +263,7 @@
     /* ------------------- */
     /* Projects Section    */
     /* ------------------- */
-    .projects-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; }
+    .projects-grid { display: grid; gap: 3rem; justify-content: center; }
     .project-card { background: var(--card-bg); border-radius: 16px; border: 1px solid var(--card-border); padding: 2rem; opacity: 0; transform: translateY(50px); /* GSAP initial state */ }
     .project-card h3 { font-size: 1.75rem; margin-bottom: 0.5rem; color: var(--text-light); }
     .project-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
@@ -88,6 +271,12 @@
     .project-card ul { padding-left: 1.2rem; margin: 1rem 0; }
     .project-card ul li { margin-bottom: 0.5rem; color: var(--text-muted); line-height: 1.6; }
     .project-links { margin-top: 1.5rem; display: flex; gap: 1rem; }
+    .project-card:hover {
+      transform: translateY(-8px) !important;
+      border-color: var(--accent-primary);
+      box-shadow: 0 8px 30px var(--glow-color);
+      transition:0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
 
     /* ------------------- */
     /* Education Section   */
@@ -113,6 +302,28 @@
   </style>
 </head>
 <body>
+
+  <!-- 🔹 Navigation Bar -->
+<nav class="navbar">
+  <div class="nav-left">
+    <a href="#home" class="nav-logo">Shiva's Portfolio</a>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://res.cloudinary.com/dh3mljr4s/image/upload/v1765182378/Shiva_Kanchanapelli_Resume_FullStack_eke4gd.pdf" target="_blank" class="resume-btn">Resume</a></li>
+  </ul>
+
+  <div class="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
 
   <header class="hero" id="home">
     <div class="hero-content"><h1>Kanchanapelli Shiva Kumar</h1></div>
@@ -145,47 +356,61 @@
         <p>Every project tells a story of curiosity, collaboration, and innovation. Here are a few that showcase my capabilities.</p>
       </div>
       <div class="projects-grid">
-        <div class="project-card">
-          <h3>SmartDoc AI - Document Automation Platform</h3>
-          <div class="project-tech"><span>React.js</span><span>FastAPI</span><span>RAG</span><span>Gemini API</span><span>Vercel</span></div>
-          <ul>
-            <li>Built a responsive and intuitive frontend with React.js, deployed on Vercel for high availability.</li>
-            <li>Developed a robust backend using FastAPI, enabling efficient data processing and API endpoints.</li>
-            <li>Implemented AI-powered document analysis, summarization, and Q&amp;A using a RAG pipeline with the Gemini API.</li>
-            <li>Enabled intelligent, context-aware search and querying over user-uploaded PDFs and forms.</li>
-          </ul>
-          <div class="project-links">
-            <a href="https://github.com/Siddhu288/SmartDoc-AI" target="_blank" class="btn secondary">GitHub</a>
-            <a href="https://smartdoc-ai-alpha.vercel.app/" target="_blank" class="btn secondary">Live Demo</a>
-          </div>
-        </div>
-        <div class="project-card">
-          <h3>PathGen AI - Personalized Learning Path Generator</h3>
-          <div class="project-tech"><span>React</span><span>MUI</span><span>Tailwind</span><span>FastAPI</span><span>MongoDB</span><span>Gemini AI</span></div>
-           <ul>
-            <li>Developed an AI-powered platform to generate personalized learning roadmaps and assessments based on user goals.</li>
-            <li>Implemented RAG-based feedback loops to dynamically adapt learning paths based on student performance.</li>
-            <li>Designed a "Learn, Practice, Improve" cycle to foster continuous engagement and skill mastery.</li>
-            <li>Built a modern and intuitive UI using React, Material-UI, and Tailwind CSS for a seamless user experience.</li>
-          </ul>
-          <div class="project-links">
-            <a href="https://github.com/Shiva-0515" target="_blank" class="btn secondary">GitHub</a>
-          </div>
-        </div>
-        <div class="project-card">
-          <h3>Movie Recommendation System</h3>
-          <div class="project-tech"><span>Python</span><span>Scikit-learn</span><span>Pandas</span><span>Surprise</span></div>
-          <ul>
-            <li>Developed a hybrid recommendation engine using both collaborative and content-based filtering techniques.</li>
-            <li>Implemented model evaluation using Root Mean Square Error (RMSE) to precisely measure prediction accuracy.</li>
-            <li>Leveraged the 'Surprise' library to build, test, and fine-tune collaborative filtering models efficiently.</li>
-            <li>Deployed the core functionality to generate personalized and relevant movie suggestions for users.</li>
-          </ul>
-           <div class="project-links">
-            <a href="#" class="btn secondary">GitHub</a>
-          </div>
-        </div>
-      </div>
+  <div class="project-card">
+    <h3>SmartDoc AI – Document Automation Platform</h3>
+    <div class="project-tech">
+      <span>React.js</span><span>FastAPI</span><span>RAG</span>
+      <span>Gemini API</span><span>Vercel</span><span>Render</span>
+    </div>
+    <ul>
+      <li>Built a responsive and intuitive frontend with React.js, deployed on Vercel for high availability.</li>
+      <li>Developed a robust backend using FastAPI for efficient document embedding and retrieval.</li>
+      <li>Implemented AI-powered summarization and Q&amp;A using RAG with the Gemini API.</li>
+      <li>Enabled fast, context-aware search on PDFs and forms for improved information accessibility.</li>
+    </ul>
+    <div class="project-links">
+      <a href="https://github.com/Siddhu288/SmartDoc-AI" target="_blank" class="btn secondary">GitHub</a>
+      <a href="https://smartdoc-ai-alpha.vercel.app/" target="_blank" class="btn secondary">Live Demo</a>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <h3>PathGen AI – Personalized Learning Path Generator</h3>
+    <div class="project-tech">
+      <span>React</span><span>MUI</span><span>Tailwind</span>
+      <span>FastAPI</span><span>MongoDB</span><span>Gemini AI</span>
+    </div>
+    <ul>
+      <li>Built an AI-driven platform that generates structured learning roadmaps from user objectives.</li>
+      <li>Added MCQ assessments and dynamic feedback using a retrieval-based learning cycle.</li>
+      <li>Designed a clean UI implementing React, Material-UI, and Tailwind CSS for better usability.</li>
+      <li>Improved learning outcomes with personalized progress insights and goal tracking.</li>
+    </ul>
+    <div class="project-links">
+      <a href="https://github.com/Shiva-0515/PathGen-AI" target="_blank" class="btn secondary">GitHub</a>
+      <a href="https://path-gen-ai.vercel.app/" target="_blank" class="btn secondary">Live Demo</a>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <h3>Secure P2P WebRTC File Sharing System</h3>
+    <div class="project-tech">
+      <span>MERN</span><span>WebRTC</span><span>Socket.io</span>
+      <span>STUN/TURN</span><span>Encryption</span>
+    </div>
+    <ul>
+      <li>Designed a secure, zero-storage architecture where files never touch the server — only peer devices.</li>
+      <li>Enabled WebRTC DataChannel connections using Socket.io signaling with unique peer session IDs.</li>
+      <li>Implemented one-time encrypted downloads to prevent file re-access and ensure privacy.</li>
+      <li>Added reliability features like progress tracking, drag-and-drop upload, and peer reconnection.</li>
+    </ul>
+    <div class="project-links">
+      <a href="https://github.com/Shiva-0515/peer-to-peer" target="_blank" class="btn secondary">GitHub</a>
+      <a href="https://peer-to-peer-encrypted.vercel.app/" target="_blank" class="btn secondary">Live Demo</a>
+    </div>
+  </div>
+</div>
+
     </section>
     
     <section id="education" class="content-section">
@@ -248,6 +473,50 @@
   </footer>
 
   <script>
+
+    // --- NAVBAR ANIMATION ON LOAD ---
+gsap.to('.navbar', {
+  y: 0,
+  duration: 1,
+  ease: "power3.out",
+  delay: 0.2
+});
+
+// --- MOBILE MENU TOGGLE ---
+const hamburger = document.querySelector('.hamburger');
+const navLinks = document.querySelector('.nav-links');
+
+hamburger.addEventListener('click', () => {
+  navLinks.style.right = navLinks.style.right === "0px" ? "-250px" : "0px";
+});
+
+// --- SMOOTH SCROLL & ACTIVE LINK HIGHLIGHT ---
+const sections = document.querySelectorAll("section");
+const navItems = document.querySelectorAll(".nav-links a");
+
+navItems.forEach(link => {
+  link.addEventListener("click", () => {
+    if (window.innerWidth <= 850) {
+      navLinks.style.right = "-250px";
+    }
+  });
+});
+
+sections.forEach((sec) => {
+  ScrollTrigger.create({
+    trigger: sec,
+    start: "top center",
+    end: "bottom center",
+    onEnter: () => setActive(sec.id),
+    onEnterBack: () => setActive(sec.id)
+  });
+});
+
+function setActive(id) {
+  navItems.forEach((a) => a.classList.remove("active"));
+  document.querySelector(`.nav-links a[href="#${id}"]`)?.classList.add("active");
+}
+
     document.addEventListener('DOMContentLoaded', () => {
       gsap.registerPlugin(ScrollTrigger);
       
@@ -285,5 +554,3 @@
   </script>
 
 </body></html>
-
-
